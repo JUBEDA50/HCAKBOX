@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackBox | Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0c0c0c;
+      color: white;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    h1 {
+      color: red;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: darkred;
+    }
+
+    .container {
+      background-color: #111;
+      border: 2px solid red;
+      border-radius: 10px;
+      display: inline-block;
+      padding: 30px 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>HACKBOX LOGIN</h1>
+    <input type="text" id="username" placeholder="Enter username" /><br />
+    <input type="password" id="password" placeholder="Enter password" /><br />
+    <button onclick="login()">Login</button>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user && pass) {
+        localStorage.setItem("loggedIn", "true");
+        localStorage.setItem("username", user);
+        window.location.href = "challenges.html";
+      } else {
+        alert("Please fill in both fields!");
+      }
+    }
+  </script>
+</body>
+</html>
